@@ -7,7 +7,7 @@ import re
 
 from dateutil import parser as date_parser
 
-from odoo import _, api, models
+from odoo import api, models
 from odoo.exceptions import UserError
 
 _logger = logging.getLogger(__name__)
@@ -62,11 +62,11 @@ class AccountStatementImport(models.TransientModel):
         except Exception as e:
             _logger.exception("Error when parsing coda file")
             raise UserError(
-                _(
+                self.env._(
                     "The following problem occurred during import. "
-                    "The file might not be valid.\n\n %s"
+                    "The file might not be valid.\n\n %s",
+                    e,
                 )
-                % e
             ) from e
 
         acc_number = None
@@ -147,11 +147,15 @@ class AccountStatementImport(models.TransientModel):
         """This method returns a formatted note from line information"""
         note = []
         if line.counterparty_name:
-            note.append(_("Counter Party") + ": " + line.counterparty_name)
+            note.append(self.env._("Counter Party") + ": " + line.counterparty_name)
         if line.counterparty_number:
-            note.append(_("Counter Party Account") + ": " + line.counterparty_number)
+            note.append(
+                self.env._("Counter Party Account") + ": " + line.counterparty_number
+            )
         if line.counterparty_address:
-            note.append(_("Counter Party Address") + ": " + line.counterparty_address)
+            note.append(
+                self.env._("Counter Party Address") + ": " + line.counterparty_address
+            )
         infos = information_dict.get(line.transaction_ref, [])
         if line.communication or infos:
             communications = []
@@ -159,7 +163,7 @@ class AccountStatementImport(models.TransientModel):
                 communications.append(line.communication)
             for info in infos:
                 communications.append(info.communication)
-            note.append(_("Communication") + ": " + " ".join(communications))
+            note.append(self.env._("Communication") + ": " + " ".join(communications))
         return note and "\n".join(note) or None
 
     def get_st_line_vals(self, line, globalisation_dict, information_dict):
