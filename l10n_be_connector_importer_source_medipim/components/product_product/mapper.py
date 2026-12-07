@@ -29,7 +29,7 @@ class ProductProductMapper(Component):
     }
     translatable = ["name"]  # noqa
 
-    defaults = [("sale_ok", True)]  # noqa
+    defaults = [("sale_ok", True), ("is_storable", True)]  # noqa
 
     @mapping
     def ean(self, record):

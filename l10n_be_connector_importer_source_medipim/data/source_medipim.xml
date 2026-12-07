@@ -9,6 +9,7 @@
         <field name="type_request">post</field>
         <field name="stream" eval="True" />
         <field name="type_authorization">basic_auth</field>
+        <field name="chunk_size">100</field>
         <field
             name="data_code"
             eval="
